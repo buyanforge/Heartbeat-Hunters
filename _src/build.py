@@ -1,0 +1,147 @@
+"""Makes the pages of heartbeathunters.com. Change the words in texts_en.py and texts_ru.py, then run:
+    python _src/build.py
+It writes index, support, privacy, terms and 404 in English, and the same pages in Russian in the folder ru.
+GitHub Pages leaves folders that start with _ out of the website."""
+import json
+import os
+from html import escape
+
+import texts_en
+import texts_ru
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SITE = "https://heartbeathunters.com/"
+MAIL = "support@heartbeathunters.com"
+LETTERS = json.load(open(os.path.join(HERE, "letters.json"), encoding="utf-8"))
+
+
+def page(t, lang, name, title, about, body, script=False, root=None):
+    up = root or ("" if lang == "en" else "../")
+    home = "./" if not root else ("/" if lang == "en" else "/ru/")
+    file = "" if name == "index" else name + ".html"
+    en, ru = SITE + file, SITE + "ru/" + file
+    other = ("ru/" if lang == "en" else "../") + file or "./"
+    if root:
+        other = "/ru/"
+    index = name == "index"
+    at = "" if index else home
+    head = "" if name == "404" else f"""
+<link rel="canonical" href="{en if lang == 'en' else ru}">
+<link rel="alternate" hreflang="en" href="{en}">
+<link rel="alternate" hreflang="ru" href="{ru}">
+<link rel="alternate" hreflang="x-default" href="{en}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heartbeat Hunters">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(about)}">
+<meta property="og:url" content="{en if lang == 'en' else ru}">
+<meta property="og:image" content="{SITE}images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">"""
+    robots = '\n<meta name="robots" content="noindex">' if name == "404" else ""
+    nav = "".join(f'<a href="{at}#{k}">{v}</a>' for k, v in t.NAV)
+    foot = "".join(f'<a href="{up if lang == "en" else (root or "")}{f}.html">{v}</a>' for f, v in t.FOOT)
+    html = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(about)}">
+<meta name="theme-color" content="#1f162b">{robots}{head}
+<link rel="icon" href="{up}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="preload" href="{up}fonts/kurale.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{up}style.css">
+</head>
+<body class="{'home' if index else 'text'}">
+<a class="skip" href="#main">{t.SKIP}</a>
+<header>
+<a class="brand" href="{home}"><img src="{up}images/icon.webp" width="44" height="44" alt=""><span>Heartbeat Hunters</span></a>
+<nav aria-label="{t.NAV_LABEL}">{nav}</nav>
+<a class="lang" href="{other}" lang="{'ru' if lang == 'en' else 'en'}" hreflang="{'ru' if lang == 'en' else 'en'}">{'Русский' if lang == 'en' else 'English'}</a>
+</header>
+<main id="main">
+{body.replace('{up}', up).replace('{mail}', f'<a href="mailto:{MAIL}">{MAIL}</a>')}
+</main>
+<footer>
+<nav aria-label="{t.FOOT_LABEL}">{foot}</nav>
+<p>{t.MADE_BY}</p>
+</footer>
+{f'<script src="{up}site.js" defer></script>' if script else ''}
+</body>
+</html>
+"""
+    folder = ROOT if lang == "en" else os.path.join(ROOT, "ru")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, name + ".html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(html)
+
+
+def front(t, lang):
+    lands = "".join(
+        f'<button type="button" data-land="{i}" aria-pressed="{"true" if i == 2 else "false"}" data-who="{escape(who)}" title="{escape(name)}" aria-label="{escape(name)}" style="--n:{i}"></button>'
+        for i, (name, who) in enumerate(t.LANDS))
+    steps = "".join(f'<li><img src="{{up}}images/garden-{i}.webp" width="764" height="560" alt="{escape(alt)}" loading="lazy"></li>' for i, alt in enumerate(t.GARDEN))
+    cards = ""
+    for x in LETTERS:
+        d = x[lang]
+        paras = "".join(f"<p>{escape(p)}</p>" for p in d["text"].split("\n\n"))
+        cards += f'<li><img src="{{up}}images/letter-{x["hero"]}.webp" width="620" height="802" alt="{escape(d["alt"])}" loading="lazy"><div><h3>{escape(d["name"])}</h3>{paras}</div></li>'
+    ask = "".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in t.ASK)
+    body = f"""<section class="hero">
+<div class="words">
+<h1>Heartbeat Hunters</h1>
+<p class="lead">{t.LEAD}</p>
+<p class="state">{t.STATE}</p>
+<div class="lands" role="group" aria-label="{t.LANDS_LABEL}"><p>{t.LANDS_LABEL}</p><div>{lands}</div></div>
+</div>
+<figure id="scene">
+<img id="day" src="{{up}}images/land-2-day.webp" width="941" height="1180" alt="{escape(t.SCENE_ALT)}" fetchpriority="high">
+<img id="dusk" width="941" height="1180" alt="" aria-hidden="true">
+<figcaption><span aria-live="polite"><b id="land">{t.LANDS[2][0]}</b><span id="who">{t.LANDS[2][1]}</span></span>
+<button type="button" id="light" data-day="{t.TO_DAY}" data-dusk="{t.TO_DUSK}" hidden>{t.TO_DUSK}</button></figcaption>
+</figure>
+</section>
+
+<section class="life" id="home">
+<div class="pond"><div><h2>{t.HOME_H}</h2>{''.join(f'<p>{p}</p>' for p in t.HOME_P)}</div></div>
+<div class="mend"><div><h2>{t.MEND_H}</h2><p>{t.MEND_P}</p></div><ol>{steps}</ol></div>
+</section>
+
+<section class="letters" id="heroes">
+<div class="intro"><h2>{t.HEROES_H}</h2><p>{t.HEROES_P}</p></div>
+<ol class="row" tabindex="0" aria-label="{t.LETTERS_LABEL}">{cards}</ol>
+</section>
+
+<section class="fight" id="battles">
+<div><h2>{t.FIGHT_H}</h2>{''.join(f'<p>{p}</p>' for p in t.FIGHT_P)}</div>
+<div class="shots"><img src="{{up}}images/battle.webp" width="480" height="1000" alt="{escape(t.BATTLE_ALT)}" loading="lazy"><img src="{{up}}images/trail.webp" width="460" height="996" alt="{escape(t.TRAIL_ALT)}" loading="lazy"></div>
+</section>
+
+<section class="ask" id="questions">
+<h2>{t.ASK_H}</h2>
+<div>{ask}</div>
+</section>"""
+    page(t, lang, "index", t.TITLE, t.ABOUT, body, script=True)
+
+
+def prose(t, lang, name):
+    p = t.PAGES[name]
+    parts = "".join((f"<h2>{h}</h2>" if h else "") + "".join(x if x.startswith("<ul") or x.startswith("<ol") else f"<p>{x}</p>" for x in body) for h, body in p["body"])
+    last = f'<p class="last">{p["last"]}</p>' if p.get("last") else ""
+    page(t, lang, name, f'{p["title"]} | Heartbeat Hunters', p["about"], f'<article><h1>{p["title"]}</h1><p class="lead">{p["lead"]}</p>{parts}{last}</article>')
+
+
+for t, lang in ((texts_en, "en"), (texts_ru, "ru")):
+    front(t, lang)
+    for name in t.PAGES:
+        prose(t, lang, name)
+page(texts_en, "en", "404", "Page not found | Heartbeat Hunters", "This page does not exist.",
+     '<article><h1>This page is not here</h1><p class="lead">The address may be old or have a typing mistake.</p><p><a href="/">Go to the front page</a></p><p lang="ru">Такой страницы нет. <a href="/ru/">Перейти на главную</a></p></article>', root="/")
+urls = "".join(f"<url><loc>{SITE}{folder}{name}</loc></url>\n" for folder in ("", "ru/") for name in ("", "support.html", "privacy.html", "terms.html"))
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+print("done")

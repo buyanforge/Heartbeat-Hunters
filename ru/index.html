@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat Hunters — мобильная игра о героях и доме</title>
+<meta name="description" content="Постройте дом, поселите в нём героев и сражайтесь вместе с ними. Бесплатная мобильная игра на русском и английском, пока в разработке.">
+<meta name="theme-color" content="#1f162b">
+<link rel="canonical" href="https://heartbeathunters.com/ru/">
+<link rel="alternate" hreflang="en" href="https://heartbeathunters.com/">
+<link rel="alternate" hreflang="ru" href="https://heartbeathunters.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://heartbeathunters.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heartbeat Hunters">
+<meta property="og:title" content="Heartbeat Hunters — мобильная игра о героях и доме">
+<meta property="og:description" content="Постройте дом, поселите в нём героев и сражайтесь вместе с ними. Бесплатная мобильная игра на русском и английском, пока в разработке.">
+<meta property="og:url" content="https://heartbeathunters.com/ru/">
+<meta property="og:image" content="https://heartbeathunters.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/kurale.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Перейти к странице</a>
+<header>
+<a class="brand" href="./"><img src="../images/icon.webp" width="44" height="44" alt=""><span>Heartbeat Hunters</span></a>
+<nav aria-label="На этой странице"><a href="#home">Дом</a><a href="#heroes">Герои</a><a href="#battles">Бои</a><a href="#questions">Вопросы</a></nav>
+<a class="lang" href="../" lang="en" hreflang="en">English</a>
+</header>
+<main id="main">
+<section class="hero">
+<div class="words">
+<h1>Heartbeat Hunters</h1>
+<p class="lead">Постройте дом, поселите в нём героев и сражайтесь вместе с ними.</p>
+<p class="state">Бесплатная мобильная игра на русском и английском. Мы её ещё делаем, и в магазинах приложений её пока нет.</p>
+<div class="lands" role="group" aria-label="Выберите дом"><p>Выберите дом</p><div><button type="button" data-land="0" aria-pressed="false" data-who="Синдер, Серафина и Каэль" title="Огненный витраж" aria-label="Огненный витраж" style="--n:0"></button><button type="button" data-land="1" aria-pressed="false" data-who="Марина, Каспиан и Нерей" title="Приливный дом" aria-label="Приливный дом" style="--n:1"></button><button type="button" data-land="2" aria-pressed="true" data-who="Роуэн, Пип и Сильва" title="Мшистый сад" aria-label="Мшистый сад" style="--n:2"></button><button type="button" data-land="3" aria-pressed="false" data-who="Изольда, Сэр Крош и Леон" title="Снежная сосна" aria-label="Снежная сосна" style="--n:3"></button><button type="button" data-land="4" aria-pressed="false" data-who="Аэрис, Финч и Зефир" title="Морской бриз" aria-label="Морской бриз" style="--n:4"></button><button type="button" data-land="5" aria-pressed="false" data-who="Сирокко, Брайар и Орион" title="Караван в дюнах" aria-label="Караван в дюнах" style="--n:5"></button><button type="button" data-land="6" aria-pressed="false" data-who="Аурелия, Аурель и Люсьен" title="Солнечный шпиль" aria-label="Солнечный шпиль" style="--n:6"></button><button type="button" data-land="7" aria-pressed="false" data-who="Веспер, Никс и Морриган" title="Лунная лоза" aria-label="Лунная лоза" style="--n:7"></button><button type="button" data-land="8" aria-pressed="false" data-who="Титания, Мэллоу и Флориан" title="Цветение фей" aria-label="Цветение фей" style="--n:8"></button></div></div>
+</div>
+<figure id="scene">
+<img id="day" src="../images/land-2-day.webp" width="941" height="1180" alt="Дом из игры, перед которым стоят три героя" fetchpriority="high">
+<img id="dusk" width="941" height="1180" alt="" aria-hidden="true">
+<figcaption><span aria-live="polite"><b id="land">Мшистый сад</b><span id="who">Роуэн, Пип и Сильва</span></span>
+<button type="button" id="light" data-day="Днём" data-dusk="В сумерках" hidden>В сумерках</button></figcaption>
+</figure>
+</section>
+
+<section class="life" id="home">
+<div class="pond"><div><h2>Дом, в котором становится людно</h2><p>Пристраивайте комнаты, мастерите мебель и зовите героев пожить у вас. Они греются у огня, читают, готовят и сидят на вашем диване.</p><p>Рыбачьте на пруду и ведите книгу улова. Друзья могут заглянуть к вам в гости и оставить реакцию.</p></div></div>
+<div class="mend"><div><h2>Почините деревню</h2><p>Сад с прудом, оранжерея и праздничный двор пришли в упадок. Вы чините их вместе с героями, шаг за шагом, несколько дней.</p></div><ol><li><img src="../images/garden-0.webp" width="764" height="560" alt="Сад с прудом до ремонта: сухой и сломанный" loading="lazy"></li><li><img src="../images/garden-1.webp" width="764" height="560" alt="Вода вернулась, появился мостик" loading="lazy"></li><li><img src="../images/garden-2.webp" width="764" height="560" alt="Фонари, кувшинки и каркас беседки" loading="lazy"></li><li><img src="../images/garden-3.webp" width="764" height="560" alt="Готовый сад с беседкой под крышей" loading="lazy"></li></ol></div>
+</section>
+
+<section class="letters" id="heroes">
+<div class="intro"><h2>Герои пишут вам письма</h2><p>В игре 61 герой, и у каждого пять коротких историй. Прочитайте все пять, и герой пришлёт вам письмо с картинкой. Новые герои приходят по желаниям: кто именно придёт, решает случай.</p></div>
+<ol class="row" tabindex="0" aria-label="Письма девяти героев"><li><img src="../images/letter-0.webp" width="620" height="802" alt="Пип, маленький зелёный дракон, улыбается рядом с подсолнухом" loading="lazy"><div><h3>Пип</h3><p>Привет! Это я! Пип! Я на картинке, смотри!</p><p>Подсолнух вырос! Он теперь выше меня, но я не грущу, я горжусь.</p><p>Ты мой лучший друг, поэтому первая картинка тебе. Нипа-а!</p></div></li><li><img src="../images/letter-1.webp" width="620" height="802" alt="Сэр Крош, кот в доспехах, отдаёт честь у двери" loading="lazy"><div><h3>Сэр Крош</h3><p>Хранитель. Докладываю: дверь в безопасности. Чайник в безопасности. Печенья стало меньше, но оно в безопасности.</p><p>Мэллоу сказала, что к донесению нужен портрет. Я не двигался. Усы двигались.</p><p>Служить рядом с другом почётнее, чем под знаменем. У меня всё.</p></div></li><li><img src="../images/letter-2.webp" width="620" height="802" alt="Серафина с длинными рыжими волосами, в красном платье, с чашкой чая" loading="lazy"><div><h3>Серафина</h3><p>Я сделала свой снимок. Был хороший свет и горячий чай. Других причин нет.</p><p>...Ладно. Есть третья. Я думала о тебе.</p><p>Смотри на цветок, а не на меня. Он сегодня раскрылся. Пип говорит, так бывает, только когда в доме кто-то счастлив. Понятия не имею кто.</p><p>Покажешь кому-нибудь, и я подожгу твои шторы. Те, уродливые.</p></div></li><li><img src="../images/letter-4.webp" width="620" height="802" alt="Роуэн с рогами, в зелёном плаще, сидит на бревне в лесу" loading="lazy"><div><h3>Роуэн</h3><p>Привет.</p><p>Я написал четыре страницы. Потом оставил самое важное.</p><p>Сюда я ухожу, когда шумно. В девять здесь хороший свет. На бревне хватит места ещё одному.</p><p>Тебе. Я про тебя.</p></div></li><li><img src="../images/letter-7.webp" width="620" height="802" alt="Никс, чёрная кошка в фиолетовом капюшоне, сидит на крыше под луной" loading="lazy"><div><h3>Никс</h3><p>Нашла эту картинку в водостоке. На ней я. Странно.</p><p>Что нахожу, то доставляю. Держи. С тебя рыбка.</p><p>На крыше сегодня хорошо. Оттуда видно твоё окно. Я смотрела всего разок. Ня.</p></div></li><li><img src="../images/letter-8.webp" width="620" height="802" alt="Аурель, маленький золотой дракон, сидит на крыше на рассвете" loading="lazy"><div><h3>Аурель</h3><p>Доброе утро! Если читаешь вечером, прибереги его на завтра!</p><p>Это я и солнце. Я попросил его постоять смирно для снимка. Оно постояло! Почти!</p><p>Ты теперь семья. Официально. Я уже сказал чайнику.</p></div></li><li><img src="../images/letter-9.webp" width="620" height="802" alt="Изольда в серебряных доспехах стоит на заснеженной улице" loading="lazy"><div><h3>Изольда</h3><p>Пиони говорит, что снимки посылают тем, о ком думают.</p><p>Я проверила. Сегодня я думала о тебе четыре раза. Шесть, если считать еду.</p><p>Снимок прилагаю. Мне велели улыбнуться. По-моему, я улыбнулась.</p></div></li><li><img src="../images/letter-10.webp" width="620" height="802" alt="Финч, лис в очках, читает книгу при свече" loading="lazy"><div><h3>Финч</h3><p>В каждой книге нужен портрет автора. Издатель настоял. Издатель тоже я.</p><p>Первый оттиск посылаю тебе: друг, который дочитывает до конца, это заслужил.</p><p>Да, я знал, что ты сейчас улыбнёшься. Страница тридцать первая.</p></div></li><li><img src="../images/letter-11.webp" width="620" height="802" alt="Мэллоу в розовой грибной шляпке сидит рядом с ростком в горшке" loading="lazy"><div><h3>Мэллоу</h3><p>СМОТРИ! Оно взошло! У него один листик! А рядом я, в шляпке!</p><p>Я хотела его принести, но споткнулась. Поэтому посылаю картинку. Семечко в порядке. Ступеньки тоже, я их погладила.</p><p>Спасибо, что ты с нами.</p></div></li></ol>
+</section>
+
+<section class="fight" id="battles">
+<div><h2>Впятером по тропе</h2><p>Выберите пятерых бойцов и решите, кто где встанет. В игре девять стихий и ремёсел, и каждое сильнее четырёх других. Вода побеждает огонь, огонь побеждает листву, а листва побеждает воду.</p><p>На Тропе искр 345 этапов. Отряд сражается там, даже когда вас нет. На арене вы встречаете отряды других игроков и ботов, которые так и подписаны.</p></div>
+<div class="shots"><img src="../images/battle.webp" width="480" height="1000" alt="Бой в игре: пять героев сражаются с лесным големом и тёмными рыцарями на тропе" loading="lazy"><img src="../images/trail.webp" width="460" height="996" alt="Карта Тропы искр с первыми четырьмя этапами" loading="lazy"></div>
+</section>
+
+<section class="ask" id="questions">
+<h2>Вопросы</h2>
+<div><div><h3>Можно ли уже играть?</h3><p>В магазинах приложений игры пока нет. Мы её ещё делаем и проверяем. Когда это изменится, мы напишем об этом здесь.</p></div><div><h3>На каких телефонах она пойдёт?</h3><p>Мы делаем её для телефонов с Android 8 или новее.</p></div><div><h3>Нужен ли аккаунт?</h3><p>Нет, играть можно и без него. С аккаунтом прогресс хранится ещё и на нашем сервере, и его можно вернуть на другом телефоне.</p></div><div><h3>Как с вами связаться?</h3><p>Напишите на <a href="mailto:support@heartbeathunters.com">support@heartbeathunters.com</a>. Ещё можно прочитать, <a href="support.html">как удалить аккаунт</a>.</p></div></div>
+</section>
+</main>
+<footer>
+<nav aria-label="Помощь и правила"><a href="support.html">Поддержка</a><a href="privacy.html">Личные данные</a><a href="terms.html">Правила</a></nav>
+<p>Игру делает <a href="https://buyanforge.com/">Buyan Forge</a> в Австралии.</p>
+</footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

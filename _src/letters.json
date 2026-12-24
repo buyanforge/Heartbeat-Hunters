@@ -1,0 +1,119 @@
+[
+ {
+  "hero": 0,
+  "en": {
+   "name": "Pip",
+   "alt": "Pip, a small green dragon, smiling beside a sunflower",
+   "text": "Hello! It's me! Pip! I'm in the picture, look!\n\nThe sunflower grew! It's taller than me now, but I'm not sad, I'm proud.\n\nYou're my best friend, so you get the first picture. Nipaa!"
+  },
+  "ru": {
+   "name": "Пип",
+   "alt": "Пип, маленький зелёный дракон, улыбается рядом с подсолнухом",
+   "text": "Привет! Это я! Пип! Я на картинке, смотри!\n\nПодсолнух вырос! Он теперь выше меня, но я не грущу, я горжусь.\n\nТы мой лучший друг, поэтому первая картинка тебе. Нипа-а!"
+  }
+ },
+ {
+  "hero": 1,
+  "en": {
+   "name": "Sir Crumb",
+   "alt": "Sir Crumb, a cat in armour, salutes at a front door",
+   "text": "Keeper. I report: the door is safe. The kettle is safe. The biscuits are fewer, but safe.\n\nMallow said a report needs a portrait. I held still for it. My whiskers did not.\n\nServing beside a friend is a greater honour than a banner. That is all."
+  },
+  "ru": {
+   "name": "Сэр Крош",
+   "alt": "Сэр Крош, кот в доспехах, отдаёт честь у двери",
+   "text": "Хранитель. Докладываю: дверь в безопасности. Чайник в безопасности. Печенья стало меньше, но оно в безопасности.\n\nМэллоу сказала, что к донесению нужен портрет. Я не двигался. Усы двигались.\n\nСлужить рядом с другом почётнее, чем под знаменем. У меня всё."
+  }
+ },
+ {
+  "hero": 2,
+  "en": {
+   "name": "Seraphine",
+   "alt": "Seraphine, with long red hair and a red dress, holds a cup of tea",
+   "text": "I took a picture of myself. The light was good and the tea was hot. Those are the only two reasons.\n\n...Fine. Three. I was thinking of you.\n\nLook at the flower, not at me. It opened today. Pip says it only does that when somebody in the house is happy. No idea who that could be.\n\nShow this to anyone and I'll set fire to your curtains. The ugly ones."
+  },
+  "ru": {
+   "name": "Серафина",
+   "alt": "Серафина с длинными рыжими волосами, в красном платье, с чашкой чая",
+   "text": "Я сделала свой снимок. Был хороший свет и горячий чай. Других причин нет.\n\n...Ладно. Есть третья. Я думала о тебе.\n\nСмотри на цветок, а не на меня. Он сегодня раскрылся. Пип говорит, так бывает, только когда в доме кто-то счастлив. Понятия не имею кто.\n\nПокажешь кому-нибудь, и я подожгу твои шторы. Те, уродливые."
+  }
+ },
+ {
+  "hero": 4,
+  "en": {
+   "name": "Rowan",
+   "alt": "Rowan, with antlers and a green cloak, sits on a log in the forest",
+   "text": "Hello.\n\nI wrote four pages. Then I kept the important part.\n\nThis is where I go when it's loud. The light is good at nine. There's room on the log for one more.\n\nYou. I meant you."
+  },
+  "ru": {
+   "name": "Роуэн",
+   "alt": "Роуэн с рогами, в зелёном плаще, сидит на бревне в лесу",
+   "text": "Привет.\n\nЯ написал четыре страницы. Потом оставил самое важное.\n\nСюда я ухожу, когда шумно. В девять здесь хороший свет. На бревне хватит места ещё одному.\n\nТебе. Я про тебя."
+  }
+ },
+ {
+  "hero": 7,
+  "en": {
+   "name": "Nyx",
+   "alt": "Nyx, a black cat in a purple hood, sits on a roof under the moon",
+   "text": "I found this picture in the gutter. It has me on it. Strange.\n\nI deliver what I find, so here you go. Payment: one fish.\n\nThe roof is nice tonight. You can see your window from there. I only looked once. Nya."
+  },
+  "ru": {
+   "name": "Никс",
+   "alt": "Никс, чёрная кошка в фиолетовом капюшоне, сидит на крыше под луной",
+   "text": "Нашла эту картинку в водостоке. На ней я. Странно.\n\nЧто нахожу, то доставляю. Держи. С тебя рыбка.\n\nНа крыше сегодня хорошо. Оттуда видно твоё окно. Я смотрела всего разок. Ня."
+  }
+ },
+ {
+  "hero": 8,
+  "en": {
+   "name": "Aurel",
+   "alt": "Aurel, a small golden dragon, sits on a roof at sunrise",
+   "text": "Good morning! If you read this in the evening, keep it for tomorrow!\n\nThis is me and the sun. I asked it to stand still for the picture. It did! Sort of!\n\nYou're family now. It's official. I told the kettle."
+  },
+  "ru": {
+   "name": "Аурель",
+   "alt": "Аурель, маленький золотой дракон, сидит на крыше на рассвете",
+   "text": "Доброе утро! Если читаешь вечером, прибереги его на завтра!\n\nЭто я и солнце. Я попросил его постоять смирно для снимка. Оно постояло! Почти!\n\nТы теперь семья. Официально. Я уже сказал чайнику."
+  }
+ },
+ {
+  "hero": 9,
+  "en": {
+   "name": "Isolde",
+   "alt": "Isolde, in silver armour, stands on a snowy street",
+   "text": "Peony says people send pictures to those they think about.\n\nI looked into it. I thought about you four times today. Six, if meals count.\n\nThe picture is enclosed. I was told to smile. I believe I did."
+  },
+  "ru": {
+   "name": "Изольда",
+   "alt": "Изольда в серебряных доспехах стоит на заснеженной улице",
+   "text": "Пиони говорит, что снимки посылают тем, о ком думают.\n\nЯ проверила. Сегодня я думала о тебе четыре раза. Шесть, если считать еду.\n\nСнимок прилагаю. Мне велели улыбнуться. По-моему, я улыбнулась."
+  }
+ },
+ {
+  "hero": 10,
+  "en": {
+   "name": "Finch",
+   "alt": "Finch, a fox in glasses, reads a book by candlelight",
+   "text": "Every book needs a picture of its author. The publisher insisted. The publisher is also me.\n\nI'm sending you the first print, because a friend who reads to the end deserves it.\n\nYes, I knew you'd smile just now. Page thirty-one."
+  },
+  "ru": {
+   "name": "Финч",
+   "alt": "Финч, лис в очках, читает книгу при свече",
+   "text": "В каждой книге нужен портрет автора. Издатель настоял. Издатель тоже я.\n\nПервый оттиск посылаю тебе: друг, который дочитывает до конца, это заслужил.\n\nДа, я знал, что ты сейчас улыбнёшься. Страница тридцать первая."
+  }
+ },
+ {
+  "hero": 11,
+  "en": {
+   "name": "Mallow",
+   "alt": "Mallow, with a pink mushroom hat, kneels beside a seedling in a pot",
+   "text": "LOOK! It came up! It has one leaf! I'm the one next to it, with the hat!\n\nI wanted to bring it to you, but I tripped. So I'm sending a picture. The seed is fine. The stairs are fine too, I patted them.\n\nThank you for listening to the story with us."
+  },
+  "ru": {
+   "name": "Мэллоу",
+   "alt": "Мэллоу в розовой грибной шляпке сидит рядом с ростком в горшке",
+   "text": "СМОТРИ! Оно взошло! У него один листик! А рядом я, в шляпке!\n\nЯ хотела его принести, но споткнулась. Поэтому посылаю картинку. Семечко в порядке. Ступеньки тоже, я их погладила.\n\nСпасибо, что ты с нами."
+  }
+ }
+]
