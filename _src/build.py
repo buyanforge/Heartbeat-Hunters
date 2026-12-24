@@ -14,6 +14,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = "https://heartbeathunters.com/"
 MAIL = "support@heartbeathunters.com"
+# The browser loads only our own files, and the script may ask only the update address. "unsafe-inline" is for the small style attributes of the page.
+SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'"
+# Programs that collect pages to train AI. Ordinary search engines, and AI search that links to the page, stay welcome. The rule itself is in the terms.
+NO_AI = """GPTBot ClaudeBot anthropic-ai CCBot Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai cohere-training-data-crawler
+MistralAI-Training AI2Bot Ai2Bot-Dolma Diffbot img2dataset laion-huggingface-processor LAIONDownloader ImagesiftBot Timpibot omgili omgilibot PanguBot""".split()
 LETTERS = json.load(open(os.path.join(HERE, "letters.json"), encoding="utf-8"))
 
 
@@ -52,6 +57,10 @@ def page(t, lang, name, title, about, body, script=False, root=None):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{SAFE}">
+<meta name="referrer" content="strict-origin">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="{SITE}{'' if lang == 'en' else 'ru/'}terms.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(about)}">
@@ -163,5 +172,11 @@ urls = "".join(f"<url><loc>{SITE}{folder}{name}</loc></url>\n" for folder in (""
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    f.write("# No training of AI on this website: https://heartbeathunters.com/terms.html\n" + "".join(f"User-agent: {x}\n" for x in NO_AI) + f"Disallow: /\n\nUser-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+# Where people report a security hole. GitHub Pages publishes the folder because of _config.yml. The date must be renewed once a year.
+os.makedirs(os.path.join(ROOT, ".well-known"), exist_ok=True)
+with open(os.path.join(ROOT, ".well-known", "security.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(f"Contact: mailto:{MAIL}\nExpires: 2027-12-20T00:00:00Z\nPreferred-Languages: en, ru\nCanonical: {SITE}.well-known/security.txt\n")
+with open(os.path.join(ROOT, "_config.yml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write('include: [".well-known"]\n')
 print("done")

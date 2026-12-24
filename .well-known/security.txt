@@ -1,0 +1,4 @@
+Contact: mailto:support@heartbeathunters.com
+Expires: 2027-12-20T00:00:00Z
+Preferred-Languages: en, ru
+Canonical: https://heartbeathunters.com/.well-known/security.txt

@@ -6,7 +6,7 @@ NAV_LABEL = "On this page"
 NAV = [("home", "Home life"), ("heroes", "Heroes"), ("battles", "Battles"), ("questions", "Questions")]
 FOOT_LABEL = "Help and rules"
 FOOT = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
-MADE_BY = 'Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>.'
+MADE_BY = 'Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>. © 2026 Buyan Forge. All rights reserved.'
 
 LEAD = "Build a cottage, fill it with heroes, and fight beside them."
 STATE = "A free-to-play game for Android, in English and Russian. We are still making it, and it is not in any app store yet, so you get it here."
@@ -68,12 +68,13 @@ PAGES = {
     "privacy": {
         "title": "Privacy", "about": "What Heartbeat Hunters and this website learn about you, how long we keep it and how to have it deleted.",
         "lead": "This page says what we learn about you on this website and in the game, how long we keep it, and how to have it deleted.",
-        "last": "Last changed on 24 December 2026.",
+        "last": "Last changed on 25 December 2026.",
         "body": [
             ("Who we are", ["We are Buyan Forge. Behind that name is one person, Sergey Milovskiy, in New South Wales, Australia. We decide what happens to the information described here. Write to us at {mail}."]),
             ("On this website", ["This website sets no cookies and does not count or follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>.",
                                  "The game file and the number of its newest version come from Cloudflare, which also sees your IP address when you open the front page."]),
             ("When you play without an account", ["Your progress stays on your phone. When you use chat, friends or the arena, the game signs in to our server with a random key that it makes on your phone. We store only a scrambled form of that key, with your player number, your name in the game and what you do in those parts of the game.",
+                                                   "The game also sends a scrambled number of your phone, so that a chat mute and the daily arena limit still count after the game is installed again. We cannot turn it back into the real number of your phone, and we do not use it for anything else.",
                                                    "If you have no friends in the game and stay away for 90 days, we delete this record."]),
             ("When you make an account", ["We store your email address, your password in a scrambled form that we cannot read, your name in the game, your friends and your progress. We use the email address for sign-in, for codes and for messages about your account."]),
             ("What other players see", ["Other players can see your name, player number, level, picture, best heroes and arena place. Friends can also visit a copy of your cottage and see your best fish. Nobody sees your email address."]),
@@ -95,7 +96,7 @@ PAGES = {
     "terms": {
         "title": "Terms", "about": "The rules for playing Heartbeat Hunters and using this website.",
         "lead": "These are the rules for the game Heartbeat Hunters and for this website. If you do not agree with them, please do not use the game.",
-        "last": "Last changed on 24 December 2026.",
+        "last": "Last changed on 25 December 2026.",
         "body": [
             ("Who agrees to what", ["This is an agreement between you and Sergey Milovskiy, who works under the name Buyan Forge in Australia. In these rules, “we” means Buyan Forge."]),
             ("The game is still in the making", ["We test the game and change it often. Heroes, rules, numbers and pictures can change, and parts of the game can stop working for a while."]),
@@ -105,7 +106,9 @@ PAGES = {
             ("Your account", ["Keep your password secret, and tell us if somebody else uses your account. You can <a href=\"support.html\">delete your account</a> whenever you want.",
                               "If you are under 18, please ask a parent or the adult who looks after you before you make an account or use the chat."]),
             ("Wishes", ["Wishes bring heroes by chance. We cannot promise that you will get a certain hero from a wish."]),
-            ("What belongs to us", ["The name, pictures, stories and programs of the game belong to us, or to people who let us use them. If you think we used something of yours without asking, write to us."]),
+            ("What belongs to us", ["The name, pictures, stories and programs of the game belong to us, or to people who let us use them. If you think we used something of yours without asking, write to us.",
+                                        "Except where the law allows it, you may not copy them, take them out of the game, or make another game or product with them."]),
+            ("No training of AI", ["You may not collect the pictures, stories, texts, sounds or code of the game or of this website to train, test or improve an AI system, or have an AI system make copies of them, unless we agreed in writing first. We reserve these rights, also for text and data mining. Search engines may show this website in their results."]),
             ("When something does not work", ["We try hard, but we cannot promise that the game always works without a mistake or a break. The law gives you rights that nobody can take away, such as those under the Australian Consumer Law. Nothing in these rules changes them."]),
             ("When we can stop you", ["We can mute you, or close your account, if you seriously break these rules or break them again and again. We tell you why, unless the law does not let us. If you think we were wrong, write to us and we look at it again."]),
             ("When these rules change", ["We put the new date at the bottom. If a change is important and you have an account, we tell you before it starts."]),
