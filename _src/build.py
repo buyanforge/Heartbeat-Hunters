@@ -2,6 +2,7 @@
     python _src/build.py
 It writes index, support, privacy, terms and 404 in English, and the same pages in Russian in the folder ru.
 GitHub Pages leaves folders that start with _ out of the website."""
+import hashlib
 import json
 import os
 from html import escape
@@ -14,6 +15,12 @@ ROOT = os.path.dirname(HERE)
 SITE = "https://heartbeathunters.com/"
 MAIL = "support@heartbeathunters.com"
 LETTERS = json.load(open(os.path.join(HERE, "letters.json"), encoding="utf-8"))
+
+
+def fresh(file):
+    """Adds a mark that changes with the file, so that browsers never mix a new page with an old style or script."""
+    text = open(os.path.join(ROOT, file), "rb").read().replace(b"\r\n", b"\n")
+    return f"{file}?v={hashlib.sha256(text).hexdigest()[:8]}"
 
 
 def page(t, lang, name, title, about, body, script=False, root=None):
@@ -52,7 +59,7 @@ def page(t, lang, name, title, about, body, script=False, root=None):
 <link rel="icon" href="{up}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preload" href="{up}fonts/kurale.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}{fresh("style.css")}">
 </head>
 <body class="{'home' if index else 'text'}">
 <a class="skip" href="#main">{t.SKIP}</a>
@@ -68,7 +75,7 @@ def page(t, lang, name, title, about, body, script=False, root=None):
 <nav aria-label="{t.FOOT_LABEL}">{foot}</nav>
 <p>{t.MADE_BY}</p>
 </footer>
-{f'<script src="{up}site.js" defer></script>' if script else ''}
+{f'<script src="{up}{fresh("site.js")}" defer></script>' if script else ''}
 </body>
 </html>
 """
@@ -89,10 +96,12 @@ def front(t, lang):
         paras = "".join(f"<p>{escape(p)}</p>" for p in d["text"].split("\n\n"))
         cards += f'<li><img src="{{up}}images/letter-{x["hero"]}.webp" width="620" height="802" alt="{escape(d["alt"])}" loading="lazy"><div><h3>{escape(d["name"])}</h3>{paras}</div></li>'
     ask = "".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in t.ASK)
+    steps_get = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t.GET_STEPS)
     body = f"""<section class="hero">
 <div class="words">
 <h1>Heartbeat Hunters</h1>
 <p class="lead">{t.LEAD}</p>
+<a class="button" href="#download">{t.GET_IT}</a>
 <p class="state">{t.STATE}</p>
 <div class="lands" role="group" aria-label="{t.LANDS_LABEL}"><p>{t.LANDS_LABEL}</p><div>{lands}</div></div>
 </div>
@@ -117,6 +126,17 @@ def front(t, lang):
 <section class="fight" id="battles">
 <div><h2>{t.FIGHT_H}</h2>{''.join(f'<p>{p}</p>' for p in t.FIGHT_P)}</div>
 <div class="shots"><img src="{{up}}images/battle.webp" width="480" height="1000" alt="{escape(t.BATTLE_ALT)}" loading="lazy"><img src="{{up}}images/trail.webp" width="460" height="996" alt="{escape(t.TRAIL_ALT)}" loading="lazy"></div>
+</section>
+
+<section class="get" id="download">
+<div><h2>{t.GET_H}</h2><p>{t.GET_P}</p>
+<div id="apk" data-label="{t.GET_LABEL}" data-info="{t.GET_INFO}" data-none="{t.GET_NONE}">
+<a class="button" id="apk-link" hidden></a>
+<p id="apk-state" role="status">{t.GET_WAIT}</p>
+<noscript><style>#apk-state {{ display: none; }}</style><p>{t.GET_NOSCRIPT}</p></noscript>
+</div></div>
+<ol>{steps_get}</ol>
+<div class="notes">{"".join(f"<p>{p}</p>" for p in t.GET_NOTES)}</div>
 </section>
 
 <section class="ask" id="questions">

@@ -31,3 +31,36 @@
   light.addEventListener("click", () => { time = time === "day" ? "dusk" : "day"; show(); });
   light.hidden = false;
 }
+
+// The download always offers the version that the game itself offers as an update. The publishing tool writes it into latest.json,
+// so this website does not change for a new version. The storage must allow this website to read that file (CORS policy of the bucket).
+{
+  const folder = "https://updates.heartbeathunters.com/android/";
+  const box = document.getElementById("apk"), link = document.getElementById("apk-link"), state = document.getElementById("apk-state");
+  let last = 0;
+
+  async function look() {
+    if (Date.now() - last < 60000) return;
+    last = Date.now();
+    try {
+      const answer = await fetch(`${folder}latest.json?t=${last}`, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(15000) });
+      if (!answer.ok) throw new Error(answer.status);
+      const bytes = Uint8Array.from(atob((await answer.json()).data), c => c.charCodeAt(0));
+      const info = JSON.parse(new TextDecoder().decode(bytes));
+      const version = /^HeartbeatHunters-(\d+(?:\.\d+){1,3})\.apk$/.exec(info.file)?.[1];
+      if (!version || !(info.size > 0)) throw new Error("unexpected answer");
+      link.href = folder + info.file;
+      link.textContent = box.dataset.label.replace("{v}", version);
+      state.textContent = box.dataset.info.replace("{s}", Math.round(info.size / 1048576));
+      link.hidden = false;
+    } catch (e) {
+      last = 0; // try again when somebody comes back to the page
+      link.hidden = true;
+      state.textContent = box.dataset.none;
+    }
+  }
+  look();
+  // The old file is deleted when a new version comes out, so a page that was open for a while looks again.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
+  setInterval(() => { if (!document.hidden) look(); }, 300000);
+}

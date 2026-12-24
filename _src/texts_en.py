@@ -1,6 +1,6 @@
 """English words of the website."""
 TITLE = "Heartbeat Hunters, a mobile game about heroes and home"
-ABOUT = "Build a cottage, fill it with heroes and fight beside them. A free-to-play mobile game in English and Russian, still in the making."
+ABOUT = "Build a cottage, fill it with heroes and fight beside them. A free-to-play game for Android in English and Russian, still in the making."
 SKIP = "Skip to the page"
 NAV_LABEL = "On this page"
 NAV = [("home", "Home life"), ("heroes", "Heroes"), ("battles", "Battles"), ("questions", "Questions")]
@@ -9,7 +9,8 @@ FOOT = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
 MADE_BY = 'Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>.'
 
 LEAD = "Build a cottage, fill it with heroes, and fight beside them."
-STATE = "A free-to-play mobile game in English and Russian. We are still making it, and it is not in any app store yet."
+STATE = "A free-to-play game for Android, in English and Russian. We are still making it, and it is not in any app store yet, so you get it here."
+GET_IT = "Download for Android"
 LANDS_LABEL = "Choose a home"
 LANDS = [("Emberglass", "Cinder, Seraphine and Kael"), ("Tidepool", "Marina, Caspian and Nereus"), ("Mossglass", "Rowan, Pip and Sylva"),
          ("Snowpine", "Isolde, Sir Crumb and Leon"), ("Seabreeze", "Aeris, Finch and Zephyr"), ("Dunecamp", "Sirocco, Briar and Orion"),
@@ -34,9 +35,21 @@ FIGHT_P = ["Choose five fighters and decide where each one stands. There are nin
 BATTLE_ALT = "A battle in the game: five heroes fight a forest golem and dark knights on a woodland path"
 TRAIL_ALT = "The Embertrail map in the game with the first four stages"
 
+GET_H = "Get the game"
+GET_P = "You download the game here and install it yourself, because it is not in an app store yet. There is no version for iPhone."
+GET_LABEL, GET_INFO = "Download version {v}", "{s} MB, for Android 8 or newer"
+GET_WAIT = "Looking for the newest version…"
+GET_NONE = "The download is not available at the moment. Please try again later."
+GET_NOSCRIPT = "This button needs JavaScript. Please turn it on in your browser and load the page again."
+GET_STEPS = [("Download the file", "Open this page on your Android phone and tap the button. Your browser may warn you about the file, as it does with apps from outside a store. Check that the address at the top is heartbeathunters.com, then keep the file."),
+             ("Open it", "Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it and go back."),
+             ("Install", "Tap Install. If Play Protect offers to scan the app, let it. Afterwards you can take the permission away from your browser again.")]
+GET_NOTES = ["<b>If you already have the game,</b> do not delete it. Install the new file over it, and your progress stays. The game also tells you about new versions and can install them itself.",
+             "<b>If your phone refuses,</b> it may have a stricter setting. On many Samsung phones it is called Auto Blocker, under Settings, Security and privacy. It protects the whole phone, so decide for yourself whether to turn it off. In some countries, Android itself also limits apps from outside a store."]
+
 ASK_H = "Questions"
-ASK = [("Can I play it now?", "Not from an app store. We are still building and testing the game. This page will say so when that changes."),
-       ("Which phones will it run on?", "We are making it for Android phones with Android 8 or newer."),
+ASK = [("Is the game finished?", "No. You can play it now, but we are still building and testing it, so things change often and something may not work."),
+       ("Which phones will it run on?", "On Android phones with Android 8 or newer and a 64-bit processor, which almost all of them have."),
        ("Do I need an account?", "No. You can play without one. With an account, your progress is also kept on our server, so you can get it back on another phone."),
        ("How do I reach you?", "Write to {mail}. You can also read <a href=\"support.html\">how to delete an account</a>.")]
 
@@ -58,7 +71,8 @@ PAGES = {
         "last": "Last changed on 24 December 2026.",
         "body": [
             ("Who we are", ["We are Buyan Forge. Behind that name is one person, Sergey Milovskiy, in New South Wales, Australia. We decide what happens to the information described here. Write to us at {mail}."]),
-            ("On this website", ["This website sets no cookies and does not count or follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>."]),
+            ("On this website", ["This website sets no cookies and does not count or follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>.",
+                                 "The game file and the number of its newest version come from Cloudflare, which also sees your IP address when you open the front page."]),
             ("When you play without an account", ["Your progress stays on your phone. When you use chat, friends or the arena, the game signs in to our server with a random key that it makes on your phone. We store only a scrambled form of that key, with your player number, your name in the game and what you do in those parts of the game.",
                                                    "If you have no friends in the game and stay away for 90 days, we delete this record."]),
             ("When you make an account", ["We store your email address, your password in a scrambled form that we cannot read, your name in the game, your friends and your progress. We use the email address for sign-in, for codes and for messages about your account."]),
@@ -69,7 +83,7 @@ PAGES = {
             ("Your internet address", ["Our server uses your IP address to stop attacks, for example when somebody tries many passwords."]),
             ("Technical details from Unity", ["The game is made with Unity. Its software may send Unity technical details about your device, such as the model and the version of Android. The game has no advertising. <a href=\"https://unity.com/legal/game-player-and-app-user-privacy-policy\">Read what Unity does with it</a>."]),
             ("Photos", ["Photo mode saves pictures on your phone. They are not sent to us."]),
-            ("Who helps us", ["<ul><li>Cloudflare passes the traffic between the game and our server, and keeps our locked backup copies.</li><li>Resend delivers our emails with codes and messages about your account.</li><li>Microsoft runs the mailbox that you write to.</li><li>GitHub keeps this website.</li></ul>",
+            ("Who helps us", ["<ul><li>Cloudflare passes the traffic between the game and our server, keeps our locked backup copies, and stores the game file that you download.</li><li>Resend delivers our emails with codes and messages about your account.</li><li>Microsoft runs the mailbox that you write to.</li><li>GitHub keeps this website.</li></ul>",
                                "Our game server is in Australia. These companies may also use computers in other countries. We do not sell what we know about you. We may have to show something to the police or a court if the law tells us to."]),
             ("How long we keep it", ["We keep your account until you delete it. After that we keep a copy for 90 days, so that you can change your mind, and then erase it. Backup copies can hold older data for up to 12 months before they are erased too."]),
             ("Why we are allowed to do this", ["We need most of this to give you the game you asked for. We look for attacks and insults to keep players safe. We answer your letters because you wrote to us."]),

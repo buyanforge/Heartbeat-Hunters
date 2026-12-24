@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heartbeat Hunters, a mobile game about heroes and home</title>
-<meta name="description" content="Build a cottage, fill it with heroes and fight beside them. A free-to-play mobile game in English and Russian, still in the making.">
+<meta name="description" content="Build a cottage, fill it with heroes and fight beside them. A free-to-play game for Android in English and Russian, still in the making.">
 <meta name="theme-color" content="#1f162b">
 <link rel="canonical" href="https://heartbeathunters.com/">
 <link rel="alternate" hreflang="en" href="https://heartbeathunters.com/">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heartbeat Hunters">
 <meta property="og:title" content="Heartbeat Hunters, a mobile game about heroes and home">
-<meta property="og:description" content="Build a cottage, fill it with heroes and fight beside them. A free-to-play mobile game in English and Russian, still in the making.">
+<meta property="og:description" content="Build a cottage, fill it with heroes and fight beside them. A free-to-play game for Android in English and Russian, still in the making.">
 <meta property="og:url" content="https://heartbeathunters.com/">
 <meta property="og:image" content="https://heartbeathunters.com/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/kurale.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2fb98dab">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the page</a>
@@ -34,7 +34,8 @@
 <div class="words">
 <h1>Heartbeat Hunters</h1>
 <p class="lead">Build a cottage, fill it with heroes, and fight beside them.</p>
-<p class="state">A free-to-play mobile game in English and Russian. We are still making it, and it is not in any app store yet.</p>
+<a class="button" href="#download">Download for Android</a>
+<p class="state">A free-to-play game for Android, in English and Russian. We are still making it, and it is not in any app store yet, so you get it here.</p>
 <div class="lands" role="group" aria-label="Choose a home"><p>Choose a home</p><div><button type="button" data-land="0" aria-pressed="false" data-who="Cinder, Seraphine and Kael" title="Emberglass" aria-label="Emberglass" style="--n:0"></button><button type="button" data-land="1" aria-pressed="false" data-who="Marina, Caspian and Nereus" title="Tidepool" aria-label="Tidepool" style="--n:1"></button><button type="button" data-land="2" aria-pressed="true" data-who="Rowan, Pip and Sylva" title="Mossglass" aria-label="Mossglass" style="--n:2"></button><button type="button" data-land="3" aria-pressed="false" data-who="Isolde, Sir Crumb and Leon" title="Snowpine" aria-label="Snowpine" style="--n:3"></button><button type="button" data-land="4" aria-pressed="false" data-who="Aeris, Finch and Zephyr" title="Seabreeze" aria-label="Seabreeze" style="--n:4"></button><button type="button" data-land="5" aria-pressed="false" data-who="Sirocco, Briar and Orion" title="Dunecamp" aria-label="Dunecamp" style="--n:5"></button><button type="button" data-land="6" aria-pressed="false" data-who="Aurelia, Aurel and Lucien" title="Sunspire" aria-label="Sunspire" style="--n:6"></button><button type="button" data-land="7" aria-pressed="false" data-who="Vesper, Nyx and Morrigan" title="Moonvine" aria-label="Moonvine" style="--n:7"></button><button type="button" data-land="8" aria-pressed="false" data-who="Titania, Mallow and Florian" title="Faebloom" aria-label="Faebloom" style="--n:8"></button></div></div>
 </div>
 <figure id="scene">
@@ -60,15 +61,26 @@
 <div class="shots"><img src="images/battle.webp" width="480" height="1000" alt="A battle in the game: five heroes fight a forest golem and dark knights on a woodland path" loading="lazy"><img src="images/trail.webp" width="460" height="996" alt="The Embertrail map in the game with the first four stages" loading="lazy"></div>
 </section>
 
+<section class="get" id="download">
+<div><h2>Get the game</h2><p>You download the game here and install it yourself, because it is not in an app store yet. There is no version for iPhone.</p>
+<div id="apk" data-label="Download version {v}" data-info="{s} MB, for Android 8 or newer" data-none="The download is not available at the moment. Please try again later.">
+<a class="button" id="apk-link" hidden></a>
+<p id="apk-state" role="status">Looking for the newest version…</p>
+<noscript><style>#apk-state { display: none; }</style><p>This button needs JavaScript. Please turn it on in your browser and load the page again.</p></noscript>
+</div></div>
+<ol><li><h3>Download the file</h3><p>Open this page on your Android phone and tap the button. Your browser may warn you about the file, as it does with apps from outside a store. Check that the address at the top is heartbeathunters.com, then keep the file.</p></li><li><h3>Open it</h3><p>Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it and go back.</p></li><li><h3>Install</h3><p>Tap Install. If Play Protect offers to scan the app, let it. Afterwards you can take the permission away from your browser again.</p></li></ol>
+<div class="notes"><p><b>If you already have the game,</b> do not delete it. Install the new file over it, and your progress stays. The game also tells you about new versions and can install them itself.</p><p><b>If your phone refuses,</b> it may have a stricter setting. On many Samsung phones it is called Auto Blocker, under Settings, Security and privacy. It protects the whole phone, so decide for yourself whether to turn it off. In some countries, Android itself also limits apps from outside a store.</p></div>
+</section>
+
 <section class="ask" id="questions">
 <h2>Questions</h2>
-<div><div><h3>Can I play it now?</h3><p>Not from an app store. We are still building and testing the game. This page will say so when that changes.</p></div><div><h3>Which phones will it run on?</h3><p>We are making it for Android phones with Android 8 or newer.</p></div><div><h3>Do I need an account?</h3><p>No. You can play without one. With an account, your progress is also kept on our server, so you can get it back on another phone.</p></div><div><h3>How do I reach you?</h3><p>Write to <a href="mailto:support@heartbeathunters.com">support@heartbeathunters.com</a>. You can also read <a href="support.html">how to delete an account</a>.</p></div></div>
+<div><div><h3>Is the game finished?</h3><p>No. You can play it now, but we are still building and testing it, so things change often and something may not work.</p></div><div><h3>Which phones will it run on?</h3><p>On Android phones with Android 8 or newer and a 64-bit processor, which almost all of them have.</p></div><div><h3>Do I need an account?</h3><p>No. You can play without one. With an account, your progress is also kept on our server, so you can get it back on another phone.</p></div><div><h3>How do I reach you?</h3><p>Write to <a href="mailto:support@heartbeathunters.com">support@heartbeathunters.com</a>. You can also read <a href="support.html">how to delete an account</a>.</p></div></div>
 </section>
 </main>
 <footer>
 <nav aria-label="Help and rules"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 <p>Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>.</p>
 </footer>
-<script src="site.js" defer></script>
+<script src="site.js?v=c765e60e" defer></script>
 </body>
 </html>
