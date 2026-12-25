@@ -50,7 +50,7 @@ GET_NOTES = ["<b>If you already have the game,</b> do not delete it. Install the
 ASK_H = "Questions"
 ASK = [("Is the game finished?", "No. You can play it now, but we are still building and testing it, so things change often and something may not work."),
        ("Which phones will it run on?", "On Android phones with Android 8 or newer and a 64-bit processor, which almost all of them have."),
-       ("Do I need an account?", "No. You can play without one. With an account, your progress is also kept on our server, so you can get it back on another phone."),
+       ("Do I need an account?", "No. You can play without one, and join everything. Your progress is kept on our server too, but you can only get it back on another phone with an account."),
        ("How do I reach you?", "Write to {mail}. You can also read <a href=\"support.html\">how to delete an account</a>.")]
 
 PAGES = {
@@ -68,14 +68,14 @@ PAGES = {
     "privacy": {
         "title": "Privacy", "about": "What Heartbeat Hunters and this website learn about you, how long we keep it and how to have it deleted.",
         "lead": "This page says what we learn about you on this website and in the game, how long we keep it, and how to have it deleted.",
-        "last": "Last changed on 25 December 2026.",
+        "last": "Last changed on 26 December 2026.",
         "body": [
             ("Who we are", ["We are Buyan Forge. Behind that name is one person, Sergey Milovskiy, in New South Wales, Australia. We decide what happens to the information described here. Write to us at {mail}."]),
             ("On this website", ["This website sets no cookies and does not count or follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>.",
                                  "The game file and the number of its newest version come from Cloudflare, which also sees your IP address when you open the front page."]),
-            ("When you play without an account", ["Your progress stays on your phone. When you use chat, friends or the arena, the game signs in to our server with a random key that it makes on your phone. We store only a scrambled form of that key, with your player number, your name in the game and what you do in those parts of the game.",
-                                                   "The game also sends a scrambled number of your phone, so that a chat mute and the daily arena limit still count after the game is installed again. We cannot turn it back into the real number of your phone, and we do not use it for anything else.",
-                                                   "If you have no friends in the game and stay away for 90 days, we delete this record."]),
+            ("When you play without an account", ["Your progress is saved on your phone, and a copy is kept on our server. The game signs in to our server with a random key that it makes on your phone. We store only a scrambled form of that key, with your player number, your name in the game, your progress, what you do in the chat, with friends and in the arena, and which mail, gifts and codes you have used.",
+                                                  "The game also sends a scrambled number of your phone, so that a chat mute, the daily arena limit and gifts that are given once still count after the game is installed again. We cannot turn it back into the real number of your phone, and we do not use it for anything else.",
+                                                  "If you have no friends in the game and stay away for a year (90 days if you played on only one day), we delete this record and the copy of your progress. To have it deleted sooner, write to us with your player number."]),
             ("When you make an account", ["We store your email address, your password in a scrambled form that we cannot read, your name in the game, your friends and your progress. We use the email address for sign-in, for codes and for messages about your account."]),
             ("What other players see", ["Other players can see your name, player number, level, picture, best heroes and arena place. Friends can also visit a copy of your cottage and see your best fish. Nobody sees your email address."]),
             ("Chat", ["Everybody can read the public chat. Only you and your friend can read private messages in the game.",
