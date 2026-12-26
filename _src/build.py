@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = "https://heartbeathunters.com/"
 MAIL = "support@heartbeathunters.com"
+# Always the newest published version: publish-update.ps1 in the game project puts a copy of it under this fixed name.
+APK = "https://updates.heartbeathunters.com/android/HeartbeatHunters.apk"
 # The browser loads only our own files, and the script may ask only the update address. "unsafe-inline" is for the small style attributes of the page.
 SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'"
 # Programs that collect pages to train AI. Ordinary search engines, and AI search that links to the page, stay welcome. The rule itself is in the terms.
@@ -104,6 +106,7 @@ def front(t, lang):
         d = x[lang]
         paras = "".join(f"<p>{escape(p)}</p>" for p in d["text"].split("\n\n"))
         cards += f'<li><img src="{{up}}images/letter-{x["hero"]}.webp" width="620" height="802" alt="{escape(d["alt"])}" loading="lazy"><div><h3>{escape(d["name"])}</h3>{paras}</div></li>'
+    first = "".join(f'<li><img src="{{up}}images/first-{lang}-{i}.webp" width="460" height="690" alt="{escape(alt)}" loading="lazy"><h3>{h}</h3><p>{p}</p></li>' for i, (h, p, alt) in enumerate(t.FIRST, 1))
     ask = "".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in t.ASK)
     steps_get = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t.GET_STEPS)
     body = f"""<section class="hero">
@@ -112,7 +115,6 @@ def front(t, lang):
 <p class="lead">{t.LEAD}</p>
 <a class="button" href="#download">{t.GET_IT}</a>
 <p class="state">{t.STATE}</p>
-<div class="lands" role="group" aria-label="{t.LANDS_LABEL}"><p>{t.LANDS_LABEL}</p><div>{lands}</div></div>
 </div>
 <figure id="scene">
 <img id="day" src="{{up}}images/land-2-day.webp" width="941" height="1180" alt="{escape(t.SCENE_ALT)}" fetchpriority="high">
@@ -120,6 +122,12 @@ def front(t, lang):
 <figcaption><span aria-live="polite"><b id="land">{t.LANDS[2][0]}</b><span id="who">{t.LANDS[2][1]}</span></span>
 <button type="button" id="light" data-day="{t.TO_DAY}" data-dusk="{t.TO_DUSK}" hidden>{t.TO_DUSK}</button></figcaption>
 </figure>
+<div class="lands" role="group" aria-label="{t.LANDS_LABEL}"><p>{t.LANDS_LABEL}</p><div>{lands}</div></div>
+</section>
+
+<section class="first" id="first">
+<h2>{t.FIRST_H}</h2>
+<ol tabindex="0" aria-label="{t.FIRST_H}">{first}</ol>
 </section>
 
 <section class="life" id="home">
@@ -140,9 +148,8 @@ def front(t, lang):
 <section class="get" id="download">
 <div><h2>{t.GET_H}</h2><p>{t.GET_P}</p>
 <div id="apk" data-label="{t.GET_LABEL}" data-info="{t.GET_INFO}" data-none="{t.GET_NONE}">
-<a class="button" id="apk-link" hidden></a>
-<p id="apk-state" role="status">{t.GET_WAIT}</p>
-<noscript><style>#apk-state {{ display: none; }}</style><p>{t.GET_NOSCRIPT}</p></noscript>
+<a class="button" id="apk-link" href="{APK}">{t.GET_IT}</a>
+<p id="apk-state" role="status">{t.GET_DIRECT}</p>
 </div></div>
 <ol>{steps_get}</ol>
 <div class="notes">{"".join(f"<p>{p}</p>" for p in t.GET_NOTES)}</div>

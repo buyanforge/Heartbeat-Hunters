@@ -32,8 +32,9 @@
   light.hidden = false;
 }
 
-// The download always offers the version that the game itself offers as an update. The publishing tool writes it into latest.json,
-// so this website does not change for a new version. The storage must allow this website to read that file (CORS policy of the bucket).
+// The page already has a link that always leads to the newest version, so the download works without this script. The script asks which
+// version the game itself offers (latest.json, written by the publishing tool) and shows its number and size.
+// The storage must allow this website to read that file (CORS policy of the bucket).
 {
   const folder = "https://updates.heartbeathunters.com/android/";
   const box = document.getElementById("apk"), link = document.getElementById("apk-link"), state = document.getElementById("apk-state");
@@ -44,6 +45,11 @@
     last = Date.now();
     try {
       const answer = await fetch(`${folder}latest.json?t=${last}`, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(15000) });
+      if (answer.status === 404) { // the owner has withdrawn the version
+        link.hidden = true;
+        state.textContent = box.dataset.none;
+        return;
+      }
       if (!answer.ok) throw new Error(answer.status);
       const bytes = Uint8Array.from(atob((await answer.json()).data), c => c.charCodeAt(0));
       const info = JSON.parse(new TextDecoder().decode(bytes));
@@ -54,9 +60,7 @@
       state.textContent = box.dataset.info.replace("{s}", Math.round(info.size / 1048576));
       link.hidden = false;
     } catch (e) {
-      last = 0; // try again when somebody comes back to the page
-      link.hidden = true;
-      state.textContent = box.dataset.none;
+      last = 0; // the link on the page stays; ask again when somebody comes back to it
     }
   }
   look();

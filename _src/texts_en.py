@@ -9,7 +9,7 @@ FOOT = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
 MADE_BY = 'Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>. © 2026 Buyan Forge. All rights reserved.'
 
 LEAD = "Build a cottage, fill it with heroes, and fight beside them."
-STATE = "A free-to-play game for Android, in English and Russian. We are still making it, and it is not in any app store yet, so you get it here."
+STATE = "Free to play, in English and Russian. We are still making it, and it is not in any app store yet."
 GET_IT = "Download for Android"
 LANDS_LABEL = "Choose a home"
 LANDS = [("Emberglass", "Cinder, Seraphine and Kael"), ("Tidepool", "Marina, Caspian and Nereus"), ("Mossglass", "Rowan, Pip and Sylva"),
@@ -17,6 +17,11 @@ LANDS = [("Emberglass", "Cinder, Seraphine and Kael"), ("Tidepool", "Marina, Cas
          ("Sunspire", "Aurelia, Aurel and Lucien"), ("Moonvine", "Vesper, Nyx and Morrigan"), ("Faebloom", "Titania, Mallow and Florian")]
 SCENE_ALT = "A cottage from the game with three heroes standing in front of it"
 TO_DAY, TO_DUSK = "By day", "At dusk"
+
+FIRST_H = "Your first minutes in the game"
+FIRST = [("Choose a cottage", "There are nine, from a snowy pine house to a lighthouse by the sea.", "The game asks you to choose your first cottage and shows all nine"),
+         ("Clear the pond", "The pond is overgrown and full of branches. Catch your first fish, and the water clears.", "The pond in the game with muddy water, branches and an old dark lantern"),
+         ("Light the lantern", "Three taps wake the old stone lantern. It stays lit, and the water lilies come back.", "The same pond with clear water, water lilies and the lantern lit")]
 
 HOME_H = "A home that fills up"
 HOME_P = ["Add rooms, make furniture and invite heroes to stay. They warm up by the fire, read, cook and sit on your sofa.",
@@ -38,9 +43,8 @@ TRAIL_ALT = "The Embertrail map in the game with the first four stages"
 GET_H = "Get the game"
 GET_P = "You download the game here and install it yourself, because it is not in an app store yet. There is no version for iPhone."
 GET_LABEL, GET_INFO = "Download version {v}", "{s} MB, for Android 8 or newer"
-GET_WAIT = "Looking for the newest version…"
+GET_DIRECT = "The newest version, for Android 8 or newer"
 GET_NONE = "The download is not available at the moment. Please try again later."
-GET_NOSCRIPT = "This button needs JavaScript. Please turn it on in your browser and load the page again."
 GET_STEPS = [("Download the file", "Open this page on your Android phone and tap the button. Your browser may warn you about the file, as it does with apps from outside a store. Check that the address at the top is heartbeathunters.com, then keep the file."),
              ("Open it", "Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it and go back."),
              ("Install", "Tap Install. If Play Protect offers to scan the app, let it. Afterwards you can take the permission away from your browser again.")]
