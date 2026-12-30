@@ -72,7 +72,7 @@ PAGES = {
     "privacy": {
         "title": "Privacy", "about": "What Heartbeat Hunters and this website learn about you, how long we keep it and how to have it deleted.",
         "lead": "This page says what we learn about you on this website and in the game, how long we keep it, and how to have it deleted.",
-        "last": "Last changed on 26 December 2026.",
+        "last": "Last changed on 31 December 2026.",
         "body": [
             ("Who we are", ["We are Buyan Forge. Behind that name is one person, Sergey Milovskiy, in New South Wales, Australia. We decide what happens to the information described here. Write to us at {mail}."]),
             ("On this website", ["This website sets no cookies and does not count or follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>.",
@@ -86,6 +86,8 @@ PAGES = {
                       "A program on our own server looks for insults and marks messages for us to check. We read a private message between players only when the program marks it or a player reports it. Another program on our server translates messages.",
                       "These messages are deleted after 14 days at the latest. Reports are deleted after 30 days.",
                       "If you write to us directly in the game, we read your messages. We keep the newest part of the conversation until your account is deleted. If you play without an account, we keep it for as long as you can write to us this way. After that, we delete it together with your player record. To have it deleted sooner, write to {mail} with your player number."]),
+            ("How we count players", ["We count how many people play each day. For this, we note for each player when they were last online that day, which world they played in, whether they have an account and whether they are new.",
+                                      "We normally delete these notes after about two days. If nobody plays for a while, they stay until the next time somebody does. After that, we keep only totals, which say nothing about single players. Backup copies can hold the notes for up to 12 months."]),
             ("Your internet address", ["Our server uses your IP address to stop attacks, for example when somebody tries many passwords."]),
             ("Technical details from Unity", ["The game is made with Unity. Its software may send Unity technical details about your device, such as the model and the version of Android. The game has no advertising. <a href=\"https://unity.com/legal/game-player-and-app-user-privacy-policy\">Read what Unity does with it</a>."]),
             ("Photos", ["Photo mode saves pictures on your phone. They are not sent to us."]),
