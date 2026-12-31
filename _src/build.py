@@ -17,7 +17,7 @@ MAIL = "support@heartbeathunters.com"
 # Always the newest published version: publish-update.ps1 in the game project puts a copy of it under this fixed name.
 APK = "https://updates.heartbeathunters.com/android/HeartbeatHunters.apk"
 # The browser loads only our own files, and the script may ask only the update address. "unsafe-inline" is for the small style attributes of the page.
-SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'"
+SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://updates.heartbeathunters.com https://api.heartbeathunters.com; base-uri 'none'; form-action 'none'"
 # Programs that collect pages to train AI. Ordinary search engines, and AI search that links to the page, stay welcome. The rule itself is in the terms.
 NO_AI = """GPTBot ClaudeBot anthropic-ai CCBot Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai cohere-training-data-crawler
 MistralAI-Training AI2Bot Ai2Bot-Dolma Diffbot img2dataset laion-huggingface-processor LAIONDownloader ImagesiftBot Timpibot omgili omgilibot PanguBot""".split()

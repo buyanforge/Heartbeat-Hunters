@@ -1,3 +1,13 @@
+// Two totals for our own server: how often the front page is opened, and how often a download link is pressed. The message is empty, nothing is stored on the device,
+// and the page never waits for it. Coming from another page of this website is not a new visit. The privacy page says the same; change both together.
+{
+  const count = what => { fetch(`https://api.heartbeathunters.com/site/${what}`, { method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(() => {}); };
+  if (location.hostname === "heartbeathunters.com") {
+    if (!document.referrer.startsWith(location.origin + "/")) count("visit");
+    document.addEventListener("click", e => { if (e.target.closest?.('a[href^="https://updates.heartbeathunters.com/android/"]')) count("download"); });
+  }
+}
+
 // The cottage on the front page: nine homes, by day and at dusk. Nothing is stored and nothing is sent.
 {
   const $ = id => document.getElementById(id);
