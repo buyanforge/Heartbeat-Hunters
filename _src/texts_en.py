@@ -9,7 +9,8 @@ FOOT = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
 MADE_BY = 'Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>. © 2026 Buyan Forge. All rights reserved.'
 
 LEAD = "Build a cottage, fill it with heroes, and fight beside them."
-STATE = "Free to play, in English and Russian. We are still making it, and it is not in any app store yet."
+FACTS = ["Free Android beta", "Android 8+", "No account needed to start"]
+STATE = "In English and Russian. We are still making it, and it is not in any app store yet."
 GET_IT = "Download for Android"
 LANDS_LABEL = "Choose a home"
 LANDS = [("Emberglass", "Cinder, Seraphine and Kael"), ("Tidepool", "Marina, Caspian and Nereus"), ("Mossglass", "Rowan, Pip and Sylva"),
@@ -22,6 +23,10 @@ FIRST_H = "Your first minutes in the game"
 FIRST = [("Choose a cottage", "There are nine, from a snowy pine house to a lighthouse by the sea.", "The game asks you to choose your first cottage and shows all nine"),
          ("Clear the pond", "The pond is overgrown and full of branches. Catch your first fish, and the water clears.", "The pond in the game with muddy water, branches and an old dark lantern"),
          ("Light the lantern", "Three taps wake the old stone lantern. It stays lit, and the water lilies come back.", "The same pond with clear water, water lilies and the lantern lit")]
+CLIP_H = "The game in 20 seconds"
+CLIP = ["Three taps light the old lantern.", "Seraphine and her friends win a fight that helps repair the pond.", "A friend visits a cottage and finds the lantern there as a keepsake."]
+CLIP_PLAY, CLIP_ALT, CLIP_NOTE = "Play", "Seraphine fights beside Pip and the Keeper in a forest clearing", "No sound, {s} MB"
+NEXT, AGAIN = "Next", "Back to the first"
 
 HOME_H = "A home that fills up"
 HOME_P = ["Add rooms, make furniture and invite heroes to stay. They warm up by the fire, read, cook and sit on your sofa.",
@@ -44,6 +49,9 @@ GET_H = "Get the game"
 GET_P = "You download the game here and install it yourself, because it is not in an app store yet. There is no version for iPhone."
 GET_LABEL, GET_INFO = "Download version {v}", "{s} MB, for Android 8 or newer"
 GET_DIRECT = "The newest version, for Android 8 or newer"
+NEWS = "What’s new"
+QR = "On a computer? Point your phone’s camera here to open this page on it."
+QR_ALT = "QR code that opens the download on heartbeathunters.com"
 GET_NONE = "The download is not available at the moment. Please try again later."
 GET_STEPS = [("Download the file", "Open this page on your Android phone and tap the button. Your browser may warn you about the file, as it does with apps from outside a store. Check that the address at the top is heartbeathunters.com, then keep the file."),
              ("Open it", "Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it and go back."),

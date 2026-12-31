@@ -17,7 +17,7 @@ MAIL = "support@heartbeathunters.com"
 # Always the newest published version: publish-update.ps1 in the game project puts a copy of it under this fixed name.
 APK = "https://updates.heartbeathunters.com/android/HeartbeatHunters.apk"
 # The browser loads only our own files, and the script may ask only the update address. "unsafe-inline" is for the small style attributes of the page.
-SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'"
+SAFE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'"
 # Programs that collect pages to train AI. Ordinary search engines, and AI search that links to the page, stay welcome. The rule itself is in the terms.
 NO_AI = """GPTBot ClaudeBot anthropic-ai CCBot Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai cohere-training-data-crawler
 MistralAI-Training AI2Bot Ai2Bot-Dolma Diffbot img2dataset laion-huggingface-processor LAIONDownloader ImagesiftBot Timpibot omgili omgilibot PanguBot""".split()
@@ -107,6 +107,10 @@ def front(t, lang):
         paras = "".join(f"<p>{escape(p)}</p>" for p in d["text"].split("\n\n"))
         cards += f'<li><img src="{{up}}images/letter-{x["hero"]}.webp" width="620" height="802" alt="{escape(d["alt"])}" loading="lazy"><div><h3>{escape(d["name"])}</h3>{paras}</div></li>'
     first = "".join(f'<li><img src="{{up}}images/first-{lang}-{i}.webp" width="460" height="690" alt="{escape(alt)}" loading="lazy"><h3>{h}</h3><p>{p}</p></li>' for i, (h, p, alt) in enumerate(t.FIRST, 1))
+    clip = f"clip-{lang}.mp4"
+    size = f"{os.path.getsize(os.path.join(ROOT, 'videos', clip)) / 1048576:.1f}"
+    size = size.replace(".", ",") if lang == "ru" else size
+    facts = "".join(f"<li>{x}</li>" for x in t.FACTS)
     ask = "".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in t.ASK)
     steps_get = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t.GET_STEPS)
     body = f"""<section class="hero">
@@ -114,6 +118,7 @@ def front(t, lang):
 <h1>Heartbeat Hunters</h1>
 <p class="lead">{t.LEAD}</p>
 <a class="button" href="#download">{t.GET_IT}</a>
+<ul class="facts">{facts}</ul>
 <p class="state">{t.STATE}</p>
 </div>
 <figure id="scene">
@@ -127,7 +132,10 @@ def front(t, lang):
 
 <section class="first" id="first">
 <h2>{t.FIRST_H}</h2>
-<ol tabindex="0" aria-label="{t.FIRST_H}">{first}</ol>
+<div class="clip" id="clip"><a href="{{up}}videos/{fresh('videos/' + clip)[7:]}" data-label="{escape(t.CLIP_H)}" aria-label="{escape(t.CLIP_PLAY + ": " + t.CLIP_H)}"><img src="{{up}}images/clip-{lang}.webp" width="498" height="1080" alt="{escape(t.CLIP_ALT)}" loading="lazy"><span>{t.CLIP_PLAY}</span></a>
+<div><h3>{t.CLIP_H}</h3><ul>{"".join(f"<li>{x}</li>" for x in t.CLIP)}</ul><p>{t.CLIP_NOTE.replace("{s}", size)}</p></div></div>
+<div class="steps"><p class="turn" id="turn" hidden><span aria-live="polite">1 / {len(t.FIRST)}</span><button type="button" data-next="{t.NEXT}" data-again="{t.AGAIN}">{t.NEXT}</button></p>
+<ol tabindex="0" aria-label="{t.FIRST_H}">{first}</ol></div>
 </section>
 
 <section class="life" id="home">
@@ -149,8 +157,10 @@ def front(t, lang):
 <div><h2>{t.GET_H}</h2><p>{t.GET_P}</p>
 <div id="apk" data-label="{t.GET_LABEL}" data-info="{t.GET_INFO}" data-none="{t.GET_NONE}">
 <a class="button" id="apk-link" href="{APK}">{t.GET_IT}</a>
-<p id="apk-state" role="status">{t.GET_DIRECT}</p>
-</div></div>
+<p><span id="apk-state" role="status">{t.GET_DIRECT}</span></p>
+<details id="news" hidden><summary>{t.NEWS}</summary><ul></ul></details>
+</div>
+<div class="qr"><img src="{{up}}images/qr-{lang}.svg" width="132" height="132" alt="{escape(t.QR_ALT)}" loading="lazy"><p>{t.QR}</p></div></div>
 <ol>{steps_get}</ol>
 <div class="notes">{"".join(f"<p>{p}</p>" for p in t.GET_NOTES)}</div>
 </section>

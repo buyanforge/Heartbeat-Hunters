@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://heartbeathunters.com/terms.html">
@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/kurale.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=488c7b70">
+<link rel="stylesheet" href="style.css?v=6eb8cdc0">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the page</a>
@@ -39,7 +39,8 @@
 <h1>Heartbeat Hunters</h1>
 <p class="lead">Build a cottage, fill it with heroes, and fight beside them.</p>
 <a class="button" href="#download">Download for Android</a>
-<p class="state">Free to play, in English and Russian. We are still making it, and it is not in any app store yet.</p>
+<ul class="facts"><li>Free Android beta</li><li>Android 8+</li><li>No account needed to start</li></ul>
+<p class="state">In English and Russian. We are still making it, and it is not in any app store yet.</p>
 </div>
 <figure id="scene">
 <img id="day" src="images/land-2-day.webp" width="941" height="1180" alt="A cottage from the game with three heroes standing in front of it" fetchpriority="high">
@@ -52,7 +53,10 @@
 
 <section class="first" id="first">
 <h2>Your first minutes in the game</h2>
-<ol tabindex="0" aria-label="Your first minutes in the game"><li><img src="images/first-en-1.webp" width="460" height="690" alt="The game asks you to choose your first cottage and shows all nine" loading="lazy"><h3>Choose a cottage</h3><p>There are nine, from a snowy pine house to a lighthouse by the sea.</p></li><li><img src="images/first-en-2.webp" width="460" height="690" alt="The pond in the game with muddy water, branches and an old dark lantern" loading="lazy"><h3>Clear the pond</h3><p>The pond is overgrown and full of branches. Catch your first fish, and the water clears.</p></li><li><img src="images/first-en-3.webp" width="460" height="690" alt="The same pond with clear water, water lilies and the lantern lit" loading="lazy"><h3>Light the lantern</h3><p>Three taps wake the old stone lantern. It stays lit, and the water lilies come back.</p></li></ol>
+<div class="clip" id="clip"><a href="videos/clip-en.mp4?v=c09184e2" data-label="The game in 20 seconds" aria-label="Play: The game in 20 seconds"><img src="images/clip-en.webp" width="498" height="1080" alt="Seraphine fights beside Pip and the Keeper in a forest clearing" loading="lazy"><span>Play</span></a>
+<div><h3>The game in 20 seconds</h3><ul><li>Three taps light the old lantern.</li><li>Seraphine and her friends win a fight that helps repair the pond.</li><li>A friend visits a cottage and finds the lantern there as a keepsake.</li></ul><p>No sound, 2.0 MB</p></div></div>
+<div class="steps"><p class="turn" id="turn" hidden><span aria-live="polite">1 / 3</span><button type="button" data-next="Next" data-again="Back to the first">Next</button></p>
+<ol tabindex="0" aria-label="Your first minutes in the game"><li><img src="images/first-en-1.webp" width="460" height="690" alt="The game asks you to choose your first cottage and shows all nine" loading="lazy"><h3>Choose a cottage</h3><p>There are nine, from a snowy pine house to a lighthouse by the sea.</p></li><li><img src="images/first-en-2.webp" width="460" height="690" alt="The pond in the game with muddy water, branches and an old dark lantern" loading="lazy"><h3>Clear the pond</h3><p>The pond is overgrown and full of branches. Catch your first fish, and the water clears.</p></li><li><img src="images/first-en-3.webp" width="460" height="690" alt="The same pond with clear water, water lilies and the lantern lit" loading="lazy"><h3>Light the lantern</h3><p>Three taps wake the old stone lantern. It stays lit, and the water lilies come back.</p></li></ol></div>
 </section>
 
 <section class="life" id="home">
@@ -74,8 +78,10 @@
 <div><h2>Get the game</h2><p>You download the game here and install it yourself, because it is not in an app store yet. There is no version for iPhone.</p>
 <div id="apk" data-label="Download version {v}" data-info="{s} MB, for Android 8 or newer" data-none="The download is not available at the moment. Please try again later.">
 <a class="button" id="apk-link" href="https://updates.heartbeathunters.com/android/HeartbeatHunters.apk">Download for Android</a>
-<p id="apk-state" role="status">The newest version, for Android 8 or newer</p>
-</div></div>
+<p><span id="apk-state" role="status">The newest version, for Android 8 or newer</span></p>
+<details id="news" hidden><summary>What’s new</summary><ul></ul></details>
+</div>
+<div class="qr"><img src="images/qr-en.svg" width="132" height="132" alt="QR code that opens the download on heartbeathunters.com" loading="lazy"><p>On a computer? Point your phone’s camera here to open this page on it.</p></div></div>
 <ol><li><h3>Download the file</h3><p>Open this page on your Android phone and tap the button. Your browser may warn you about the file, as it does with apps from outside a store. Check that the address at the top is heartbeathunters.com, then keep the file.</p></li><li><h3>Open it</h3><p>Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it and go back.</p></li><li><h3>Install</h3><p>Tap Install. If Play Protect offers to scan the app, let it. Afterwards you can take the permission away from your browser again.</p></li></ol>
 <div class="notes"><p><b>If you already have the game,</b> do not delete it. Install the new file over it, and your progress stays. The game also tells you about new versions and can install them itself.</p><p><b>If your phone refuses,</b> it may have a stricter setting. On many Samsung phones it is called Auto Blocker, under Settings, Security and privacy. It protects the whole phone, so decide for yourself whether to turn it off. In some countries, Android itself also limits apps from outside a store.</p></div>
 </section>
@@ -89,6 +95,6 @@
 <nav aria-label="Help and rules"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 <p>Made in Australia by <a href="https://buyanforge.com/">Buyan Forge</a>. © 2026 Buyan Forge. All rights reserved.</p>
 </footer>
-<script src="site.js?v=f1581665" defer></script>
+<script src="site.js?v=ce10c6cf" defer></script>
 </body>
 </html>

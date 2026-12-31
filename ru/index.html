@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://updates.heartbeathunters.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://heartbeathunters.com/ru/terms.html">
@@ -24,7 +24,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/kurale.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../style.css?v=488c7b70">
+<link rel="stylesheet" href="../style.css?v=6eb8cdc0">
 </head>
 <body class="home">
 <a class="skip" href="#main">Перейти к странице</a>
@@ -39,7 +39,8 @@
 <h1>Heartbeat Hunters</h1>
 <p class="lead">Постройте дом, поселите в нём героев и сражайтесь вместе с ними.</p>
 <a class="button" href="#download">Скачать для Android</a>
-<p class="state">Бесплатно, на русском и английском. Мы ещё делаем игру, и в магазинах приложений её пока нет.</p>
+<ul class="facts"><li>Бесплатная бета для Android</li><li>Android 8+</li><li>Начать можно без аккаунта</li></ul>
+<p class="state">На русском и английском. Мы ещё делаем игру, и в магазинах приложений её пока нет.</p>
 </div>
 <figure id="scene">
 <img id="day" src="../images/land-2-day.webp" width="941" height="1180" alt="Дом из игры, перед которым стоят три героя" fetchpriority="high">
@@ -52,7 +53,10 @@
 
 <section class="first" id="first">
 <h2>Ваши первые минуты в игре</h2>
-<ol tabindex="0" aria-label="Ваши первые минуты в игре"><li><img src="../images/first-ru-1.webp" width="460" height="690" alt="Игра предлагает выбрать первый дом и показывает все девять" loading="lazy"><h3>Выберите дом</h3><p>Их девять: от заснеженного дома среди сосен до маяка у моря.</p></li><li><img src="../images/first-ru-2.webp" width="460" height="690" alt="Пруд в игре: мутная вода, ветки и старый тёмный фонарь" loading="lazy"><h3>Очистите пруд</h3><p>Пруд зарос, в нём полно веток. Поймайте первую рыбу, и вода станет чистой.</p></li><li><img src="../images/first-ru-3.webp" width="460" height="690" alt="Тот же пруд с чистой водой, кувшинками и горящим фонарём" loading="lazy"><h3>Зажгите фонарь</h3><p>Три касания, и старый каменный фонарь снова горит. Он уже не погаснет, а на пруд вернутся кувшинки.</p></li></ol>
+<div class="clip" id="clip"><a href="../videos/clip-ru.mp4?v=baa52212" data-label="Игра за 20 секунд" aria-label="Смотреть: Игра за 20 секунд"><img src="../images/clip-ru.webp" width="498" height="1080" alt="Серафина сражается рядом с Пипом и Хранителем на лесной поляне" loading="lazy"><span>Смотреть</span></a>
+<div><h3>Игра за 20 секунд</h3><ul><li>Три касания зажигают старый фонарь.</li><li>Серафина с друзьями побеждает в бою, и это помогает починить пруд.</li><li>Друг приходит в гости и видит у дома тот самый фонарь на память.</li></ul><p>Без звука, 2,0 МБ</p></div></div>
+<div class="steps"><p class="turn" id="turn" hidden><span aria-live="polite">1 / 3</span><button type="button" data-next="Дальше" data-again="К началу">Дальше</button></p>
+<ol tabindex="0" aria-label="Ваши первые минуты в игре"><li><img src="../images/first-ru-1.webp" width="460" height="690" alt="Игра предлагает выбрать первый дом и показывает все девять" loading="lazy"><h3>Выберите дом</h3><p>Их девять: от заснеженного дома среди сосен до маяка у моря.</p></li><li><img src="../images/first-ru-2.webp" width="460" height="690" alt="Пруд в игре: мутная вода, ветки и старый тёмный фонарь" loading="lazy"><h3>Очистите пруд</h3><p>Пруд зарос, в нём полно веток. Поймайте первую рыбу, и вода станет чистой.</p></li><li><img src="../images/first-ru-3.webp" width="460" height="690" alt="Тот же пруд с чистой водой, кувшинками и горящим фонарём" loading="lazy"><h3>Зажгите фонарь</h3><p>Три касания, и старый каменный фонарь снова горит. Он уже не погаснет, а на пруд вернутся кувшинки.</p></li></ol></div>
 </section>
 
 <section class="life" id="home">
@@ -74,8 +78,10 @@
 <div><h2>Скачать игру</h2><p>Игры пока нет в магазинах приложений, поэтому вы скачиваете её здесь и устанавливаете сами. Версии для iPhone нет.</p>
 <div id="apk" data-label="Скачать версию {v}" data-info="{s} МБ, для Android 8 или новее" data-none="Сейчас скачать игру нельзя. Попробуйте, пожалуйста, позже.">
 <a class="button" id="apk-link" href="https://updates.heartbeathunters.com/android/HeartbeatHunters.apk">Скачать для Android</a>
-<p id="apk-state" role="status">Самая новая версия, для Android 8 или новее</p>
-</div></div>
+<p><span id="apk-state" role="status">Самая новая версия, для Android 8 или новее</span></p>
+<details id="news" hidden><summary>Что нового</summary><ul></ul></details>
+</div>
+<div class="qr"><img src="../images/qr-ru.svg" width="132" height="132" alt="QR-код, который открывает страницу загрузки на heartbeathunters.com" loading="lazy"><p>Вы за компьютером? Наведите камеру телефона, и эта страница откроется на нём.</p></div></div>
 <ol><li><h3>Скачайте файл</h3><p>Откройте эту страницу на телефоне с Android и нажмите кнопку. Браузер может предупредить о файле: так бывает с приложениями не из магазина. Проверьте, что вверху стоит адрес heartbeathunters.com, и сохраните файл.</p></li><li><h3>Откройте его</h3><p>Нажмите на скачанный файл. В первый раз Android спросит, можно ли браузеру устанавливать приложения. Разрешите и вернитесь назад.</p></li><li><h3>Установите</h3><p>Нажмите «Установить». Если Play Защита предложит проверить приложение, согласитесь. Потом это разрешение у браузера можно снова забрать.</p></li></ol>
 <div class="notes"><p><b>Если игра у вас уже есть,</b> не удаляйте её. Установите новый файл поверх, и прогресс останется. Игра и сама сообщает о новых версиях и может их установить.</p><p><b>Если телефон не разрешает установку,</b> возможно, в нём включена более строгая защита. На многих телефонах Samsung она называется Auto Blocker (в русском меню название может быть другим) и находится в настройках безопасности. Она защищает весь телефон, поэтому решайте сами, выключать ли её. В некоторых странах и сам Android ограничивает приложения не из магазина.</p></div>
 </section>
@@ -89,6 +95,6 @@
 <nav aria-label="Помощь и правила"><a href="support.html">Поддержка</a><a href="privacy.html">Личные данные</a><a href="terms.html">Правила</a></nav>
 <p>Игру делает <a href="https://buyanforge.com/">Buyan Forge</a> в Австралии. © 2026 Buyan Forge. Все права защищены.</p>
 </footer>
-<script src="../site.js?v=f1581665" defer></script>
+<script src="../site.js?v=ce10c6cf" defer></script>
 </body>
 </html>
