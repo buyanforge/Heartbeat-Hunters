@@ -82,7 +82,7 @@ PAGES = {
     "privacy": {
         "title": "Privacy", "about": "What Heartbeat Hunters and this website learn about you, how long we keep it and how to have it deleted.",
         "lead": "This page says what we learn about you on this website and in the game, how long we keep it, and how to have it deleted.",
-        "last": "Last changed on 31 December 2026.",
+        "last": "Last changed on 1 January 2027.",
         "body": [
             ("Who we are", ["We are Buyan Forge. Behind that name is one person, Sergey Milovskiy, in New South Wales, Australia. We decide what happens to the information described here. Write to us at {mail}."]),
             ("On this website", ["This website sets no cookies and does not follow visitors. It is kept on computers of a company called GitHub. When you visit, GitHub writes down the number your device uses on the internet (the IP address) to keep the site safe. We cannot see that list. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">Read what GitHub does with it</a>.",
@@ -106,7 +106,7 @@ PAGES = {
             ("Photos", ["Photo mode saves pictures on your phone. They are not sent to us."]),
             ("Who helps us", ["<ul><li>Cloudflare passes the traffic between the game and our server, keeps our locked backup copies, and stores the game file that you download.</li><li>Resend delivers our emails with codes and messages about your account.</li><li>Microsoft runs the mailbox that you write to.</li><li>GitHub keeps this website.</li></ul>",
                                "Our game server is in Australia. These companies may also use computers in other countries. We do not sell what we know about you. We may have to show something to the police or a court if the law tells us to."]),
-            ("How long we keep it", ["We keep your account until you delete it. After that we keep a copy for 90 days, so that you can change your mind, and then erase it. If you delete your data without an account, it is erased at once. Records of payments stay in our books. Backup copies can hold older data for up to 12 months before they are erased too."]),
+            ("How long we keep it", ["We keep your account until you delete it. After that we keep a copy for 90 days, so that you can change your mind, and then erase it. If you delete your data without an account, it is erased at once. Records of payments stay in our books. Backup copies can hold older data for up to 12 months before they are erased too.", "If an update makes your adventure in the game start over, we keep a copy of your earlier progress on our server for 90 days, so that we can bring it back if something goes wrong. After that it is deleted automatically. It is deleted at once when you delete your data or your account is erased."]),
             ("Why we are allowed to do this", ["We need most of this to give you the game you asked for. We look for attacks and insults to keep players safe. We count visits and players to see where the game needs to become better. We answer your letters because you wrote to us."]),
             ("Children", ["If you are under 18, please ask a parent or the adult who looks after you before you make an account or use the chat. A parent can ask us to delete a child’s account."]),
             ("What you can ask of us", ["You can ask what we know about you, and ask us to correct it, send you a copy or delete it. Write to {mail}. We answer within one month. You can also <a href=\"support.html\">delete your account yourself</a>.",
